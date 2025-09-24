@@ -1,0 +1,13 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_IMPORT: /opt/keycloak/data/import/realm.json
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import
+    ports:
+      - "8080:8080"
+    command:
+      - start-dev
